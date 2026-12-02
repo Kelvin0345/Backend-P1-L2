@@ -7,111 +7,61 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-
+            <div class="bg-white overflow-hidden shadow-xl sm:rounded-xl border-2 border-gray-900">
                 <div class="p-6 text-gray-900">
                     {{ $title }}
-
-                    {{-- Leverancier tabel --}}
                     <div class="overflow-x-auto p-6">
-
-                        <table class="w-full text-left border-collapse border-2 border-black">
-
+                        <table class="w-full text-left border-collapse border-2 border-gray-900">
                             <thead>
-                                <tr class="bg-gray-100 border-b-2 border-black text-center">
-
-                                    <th class="px-4 py-3 font-semibold text-gray-900 border-r-2 border-black">
+                                <tr class="border-b-2 border-gray-900 bg-gray-900 text-white">
+                                    <th class="px-4 py-3.5 font-bold uppercase tracking-wider text-xs border-r border-gray-700">
                                         Naam
                                     </th>
-
-                                    <th class="px-4 py-3 font-semibold text-gray-900 border-r-2 border-black">
+                                    <th class="px-4 py-3.5 font-bold uppercase tracking-wider text-xs border-r border-gray-700">
                                         Contactpersoon
                                     </th>
-
-                                    <th class="px-4 py-3 font-semibold text-gray-900 border-r-2 border-black">
+                                    <th class="px-4 py-3.5 font-bold uppercase tracking-wider text-xs border-r border-gray-700">
                                         Leveranciernummer
                                     </th>
-
-                                    <th class="px-4 py-3 font-semibold text-gray-900 border-r-2 border-black">
+                                    <th class="px-4 py-3.5 font-bold uppercase tracking-wider text-xs border-r border-gray-700">
                                         Mobiel
                                     </th>
-
-                                    <th class="px-4 py-3 font-semibold text-gray-900 border-r-2 border-black">
-                                        Leverancier Details
+                                    
+                                    <th class="px-4 py-3.5 font-bold uppercase tracking-wider text-xs text-center">
+                                        Details
                                     </th>
-
                                 </tr>
                             </thead>
-
-                            <tbody>
-
-                                @forelse ($allLeverancierUpdate as $allLeverancierUpdates)
-
-                                    <tr class="text-center border-b-2 border-black">
-
-                                        {{-- Naam --}}
-                                        <td class="px-4 py-3 border-r-2 border-black">
-                                            {{ $allLeverancierUpdates->NaamLeverancier }}
+                            <tbody class="divide-y-2 divide-gray-900">
+                                @foreach ($allLeverancierUpdate as $leverancierItem)
+                                    <tr class="odd:bg-white even:bg-amber-50/40 hover:bg-amber-100/80 transition-colors duration-150">
+                                        <td class="px-4 py-3 text-gray-900 border-r-2 border-gray-900">
+                                            {{ $leverancierItem->NaamLeverancier ?? '' }}
                                         </td>
-
-                                        {{-- Contactpersoon --}}
-                                        <td class="px-4 py-3 border-r-2 border-black">
-                                            {{ $allLeverancierUpdates->Contactpersoon }}
+                                        <td class="px-4 py-3 text-gray-900 border-r-2 border-gray-900">
+                                            {{ $leverancierItem->Contactpersoon ?? '-' }}
                                         </td>
-
-                                        {{-- Leveranciernummer --}}
-                                        <td class="px-4 py-3 border-r-2 border-black">
-                                            {{ $allLeverancierUpdates->Leveranciernummer }}
+                                        <td class="px-4 py-3 text-gray-900 border-r-2 border-gray-900">
+                                            {{ $leverancierItem->Leveranciernummer ?? '-' }}
                                         </td>
-
-                                        {{-- Mobiel --}}
-                                        <td class="px-4 py-3 border-r-2 border-black">
-                                            {{ $allLeverancierUpdates->Mobiel }}
+                                        <td class="px-4 py-3 text-gray-900 border-r-2 border-gray-900">
+                                            {{ $leverancierItem->Mobiel ?? '-' }}
                                         </td>
-
-                                        <a href="{{ route('Manager.leverancierDetails', ['id' => $allLeverancierUpdates->Id]) }}"
-                                            class="inline-flex items-center justify-center text-3xl font-bold text-black hover:scale-125 transition-transform duration-200 p-2"
-                                            title="Leverancier details">
-                                            ✏️
-                                        </a>
-
-
-
-
-                                    </tr>
-
-                                @empty
-
-                                    <tr>
-                                        <td colspan="4" class="px-4 py-6 text-center text-gray-500">
-                                            Geen leveranciers gevonden.
+                                        
+                                        <td class="px-4 py-3 text-center align-middle">
+                                            <a href="{{ route('Manager.leverancierDetails', ['id' => $leverancierItem->LeverancierId]) }}"
+                                               class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-amber-300 border-2 border-gray-900 text-lg shadow-sm hover:bg-amber-400 hover:scale-110 active:scale-95 transition-all duration-150"
+                                               title="Leverancier details">
+                                                ✏️
+                                            </a>
                                         </td>
                                     </tr>
-
-                                @endforelse
-
+                                @endforeach
                             </tbody>
-
                         </table>
-
                     </div>
-
-                    {{-- Home knop --}}
-                    <div class="p-6 pt-0 flex justify-end">
-
-                        <a href="{{ route('dashboard') }}"
-                            class="inline-flex items-center rounded-lg bg-gray-200 px-5 py-2.5 text-sm font-semibold text-gray-700 shadow-sm hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2">
-
-                            Home
-
-                        </a>
-
-                    </div>
-
                 </div>
-
             </div>
         </div>
     </div>
-
 </x-app-layout>
