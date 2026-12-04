@@ -9,12 +9,18 @@ class AllergeenModel extends Model
 {
     public function alleAllergenen(): array
     {
-        return DB::select('CALL SP_GetAllergenen()');
+        return collect(DB::select('CALL SP_GetAllergenen()'))
+            ->sortBy('Naam', SORT_NATURAL | SORT_FLAG_CASE)
+            ->values()
+            ->all();
     }
 
     public function productenMetAllergenen(?int $allergeenId): array
     {
-        return DB::select('CALL SP_GetAllAllergenen(?)', [$allergeenId]);
+        return collect(DB::select('CALL SP_GetAllAllergenen(?)', [$allergeenId]))
+            ->sortBy('NaamProduct', SORT_NATURAL | SORT_FLAG_CASE)
+            ->values()
+            ->all();
     }
 
     public function leverancierVanProduct(int $productId): ?object
