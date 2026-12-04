@@ -17,7 +17,7 @@ Route::get('/dashboard', function () {
 
 Route::middleware(['auth', 'role:magazijnmedewerker'])->group(function () {
 
-    Route::get('/Allergeen/{id}', [AllergeenController::class, 'index'])
+    Route::get('/Allergeen/{id}', [AllergeenController::class, 'product'])
         ->name('Allergeen.index');
 
     Route::get('/Leverancier/{id}', [LeverancierController::class, 'index'])
@@ -47,6 +47,9 @@ Route::middleware(['auth', 'role:magazijnmedewerker'])->group(function () {
 
 
 Route::middleware(['auth', 'role:manager'])->group(function () {
+    Route::get('/allergenen', [AllergeenController::class, 'index'])->name('allergenen.overzicht');
+    Route::get('/allergenen/producten/{productId}/leverancier', [AllergeenController::class, 'leverancier'])
+        ->name('allergenen.leverancier');
     
     Route::get('/manager', [ManagerController::class, 'index'])
         ->name('manager.index');

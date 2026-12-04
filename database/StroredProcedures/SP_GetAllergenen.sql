@@ -1,0 +1,11 @@
+DROP PROCEDURE IF EXISTS SP_GetAllergenen;
+
+DELIMITER $$
+CREATE PROCEDURE SP_GetAllergenen()
+BEGIN
+    SELECT Id, Naam
+    FROM Allergeen
+    WHERE IsActief = 1
+    ORDER BY Naam ASC;
+END$$
+DELIMITER ;

@@ -10,6 +10,7 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
                     {{ $title }}
+                    <p class="mt-4"><a class="text-indigo-600 underline" href="{{ route('allergenen.overzicht') }}">Overzicht Allergenen</a></p>
                     
                 </div>
             </div>
